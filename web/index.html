@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>双色球预测工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SSQ Forecast Desk</p>
+          <h1>双色球预测工作台</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-dot" id="apiStatus">连接中</span>
+          <button class="icon-button" id="refreshButton" type="button" title="刷新数据">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="panel control-panel">
+            <div class="panel-title">
+              <i data-lucide="wand-sparkles"></i>
+              <h2>生成预测</h2>
+            </div>
+            <form id="predictForm" class="form-stack">
+              <label>
+                <span>日期</span>
+                <input id="dateInput" name="date" type="date" />
+              </label>
+              <label>
+                <span>组数</span>
+                <input id="countInput" name="count" type="number" min="1" max="12" value="5" />
+              </label>
+              <label class="switch-row">
+                <input id="saveInput" name="save" type="checkbox" checked />
+                <span>保存报告</span>
+              </label>
+              <button class="primary-button" type="submit">
+                <i data-lucide="sparkles"></i>
+                <span>生成</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <i data-lucide="activity"></i>
+              <h2>回测</h2>
+            </div>
+            <form id="backtestForm" class="form-stack compact">
+              <label>
+                <span>最近期数</span>
+                <input id="limitInput" name="limit" type="number" min="5" max="180" value="30" />
+              </label>
+              <button class="secondary-button" type="submit">
+                <i data-lucide="timer-reset"></i>
+                <span>运行回测</span>
+              </button>
+            </form>
+            <div id="backtestResult" class="backtest-result muted-box">等待运行</div>
+          </section>
+
+          <section class="panel disclaimer">
+            <div class="panel-title">
+              <i data-lucide="shield-alert"></i>
+              <h2>提示</h2>
+            </div>
+            <p>开奖结果具有随机性，界面结果仅作历史数据统计参考。</p>
+          </section>
+        </aside>
+
+        <section class="content">
+          <div class="metrics-grid" id="metricsGrid"></div>
+
+          <section class="panel latest-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Latest Draw</p>
+                <h2>最新开奖</h2>
+              </div>
+              <span id="dataRange" class="pill">读取中</span>
+            </div>
+            <div id="latestDraw" class="latest-draw skeleton-line"></div>
+          </section>
+
+          <section class="panel prediction-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Daily Picks</p>
+                <h2>预测组合</h2>
+              </div>
+              <span id="savedPath" class="pill subdued">未保存</span>
+            </div>
+            <div id="predictionList" class="prediction-list empty-state">正在生成今日参考组合</div>
+          </section>
+
+          <section class="analysis-grid">
+            <article class="panel">
+              <div class="section-heading tight">
+                <h2>红球观察</h2>
+                <span class="pill red">近 120 期</span>
+              </div>
+              <div id="redCharts" class="chart-stack"></div>
+            </article>
+
+            <article class="panel">
+              <div class="section-heading tight">
+                <h2>蓝球观察</h2>
+                <span class="pill blue">近 120 期</span>
+              </div>
+              <div id="blueCharts" class="chart-stack"></div>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Recent History</p>
+                <h2>近期开奖</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>期号</th>
+                    <th>日期</th>
+                    <th>红球</th>
+                    <th>蓝球</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

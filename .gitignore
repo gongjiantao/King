@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+predictions/
+web_server_*.log
+*.out.log
+*.err.log
+.DS_Store
+Thumbs.db
